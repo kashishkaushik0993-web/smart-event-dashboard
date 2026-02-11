@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Event Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Smart Event Dashboard</h2>
+
+<!-- Event Form -->
+<form id="eventForm">
+    <input type="text" id="title" placeholder="Event Title" required>
+    <input type="date" id="date" required>
+    <textarea id="description" placeholder="Description" required></textarea>
+    <button type="submit">Add Event</button>
+</form>
+
+<!-- Event List -->
+<div id="eventContainer"></div>
+
+<script>
+
+    // Select elements
+    const form = document.getElementById("eventForm");
+    const container = document.getElementById("eventContainer");
+
+    // When form is submitted
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault(); // Stop page reload
+
+        // Get input values
+        const title = document.getElementById("title").value;
+        const date = document.getElementById("date").value;
+        const description = document.getElementById("description").value;
+
+        // Create new event card
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h3>${title}</h3>
+            <p>Date: ${date}</p>
+            <p>${description}</p>
+            <button class="delete-btn">Delete</button>
+        `;
+
+        // Double click to mark completed
+        card.addEventListener("dblclick", function() {
+            card.classList.toggle("completed");
+        });
+
+        // Delete button (using event delegation)
+        card.querySelector(".delete-btn").addEventListener("click", function() {
+            card.remove();
+        });
+
+        // Add card to page
+        container.appendChild(card);
+
+        // Clear form
+        form.reset();
+    });
+
+</script>
+
+</body>
+</html>
